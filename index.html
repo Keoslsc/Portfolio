@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Adrián López - Backend & Full-Stack Engineer</title>
+<meta name="description" content="Backend and full-stack engineer with 8+ years building web platforms and internal systems with PHP, Node.js and Vue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --bg2:#FAFAFB; --ink:#14161A; --body:#3C424C; --muted:#767C86;
+    --line:#E7E9EE; --line2:#EEF0F4; --accent:#2C51D4; --accent-soft:#EEF2FE;
+    --maxw:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--body);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  @media(max-width:640px){.wrap{padding:0 20px}}
+  h1,h2,h3,h4{color:var(--ink);letter-spacing:-.02em;line-height:1.15}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .muted{color:var(--muted)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .nm{font-weight:700;color:var(--ink);font-size:15.5px;letter-spacing:-.01em;white-space:nowrap}
+  .nl{display:flex;gap:30px}
+  .nl a{font-size:14.5px;color:var(--body);font-weight:500}
+  .nl a:hover{color:var(--ink)}
+  .nav-right{display:flex;align-items:center;gap:14px}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .langbtn{font-size:12.5px;font-weight:600;padding:6px 10px;color:var(--muted);background:#fff;border:none;cursor:pointer;font-family:inherit}
+  .langbtn.on{background:var(--ink);color:#fff}
+  .nres{font-size:14px;font-weight:600;color:var(--accent);border:1px solid var(--line);padding:7px 14px;border-radius:8px;white-space:nowrap}
+  .nres:hover{background:var(--accent-soft);border-color:var(--accent-soft)}
+  @media(max-width:820px){.nl{display:none}}
+  @media(max-width:520px){.nres{display:none}}
+
+  .hero{padding:84px 0 64px;border-bottom:1px solid var(--line)}
+  .hero .wrap{display:grid;grid-template-columns:1.55fr 1fr;gap:60px;align-items:center}
+  @media(max-width:880px){.hero .wrap{grid-template-columns:1fr;gap:36px}}
+  .hero .lab{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:20px}
+  .hero .lab b{color:var(--ink)}
+  .hero h1{font-size:clamp(30px,4.6vw,48px);font-weight:800}
+  .hero h1 .g{color:var(--muted)}
+  .hero p{margin-top:22px;font-size:clamp(15px,2.2vw,17.5px);color:var(--body)}
+  .hero .links{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+  .glance{border:1px solid var(--line);border-radius:16px;padding:10px 24px;background:var(--bg2)}
+  .g-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .g-row:last-child{border-bottom:none}
+  .g-row .k{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+  .g-row .v{font-size:14px;color:var(--ink);font-weight:600;text-align:right}
+  .g-row .v.status{display:inline-flex;align-items:center;gap:7px;color:#12924E}
+  .g-row .v .dot{width:8px;height:8px;border-radius:50%;background:#16A34A;display:inline-block}
+  @media(max-width:880px){.glance{max-width:420px}}
+  .lk{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;padding:10px 16px;border-radius:9px;border:1px solid var(--line);color:var(--ink)}
+  .lk:hover{border-color:var(--ink)}
+  .lk.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .lk.solid:hover{background:#000}
+  .lk svg{width:15px;height:15px}
+
+  section{padding:76px 0}
+  .sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-h .eyebrow{margin-bottom:0}
+  .sec-t{font-size:clamp(22px,3.4vw,29px);font-weight:800;margin:6px 0}
+  .sec-sub{color:var(--muted);font-size:15.5px;margin-bottom:44px;max-width:62ch}
+  .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  .case{display:grid;grid-template-columns:1fr 1.12fr;gap:44px;align-items:center;padding:34px 0}
+  .case + .case{border-top:1px solid var(--line)}
+  .case.rev .txt{order:2}
+  @media(max-width:860px){.case{grid-template-columns:1fr;gap:24px}.case.rev .txt{order:0}}
+  .case .kick{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+  .case h3{font-size:clamp(20px,3vw,26px);font-weight:800;margin-bottom:12px}
+  .case p{font-size:15px;color:var(--body);margin-bottom:14px}
+  .case .role{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+  .case .role b{color:var(--ink);font-weight:600}
+  .stack{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;padding:5px 10px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);color:#4a5563}
+  .frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -35px rgba(20,22,26,.35)}
+  .frame .bar{display:flex;gap:6px;padding:10px 13px;background:#F1F3F7;border-bottom:1px solid var(--line)}
+  .frame .bar i{width:10px;height:10px;border-radius:50%;background:#d3d8e0}
+  .frame img{width:100%}
+  .stackimg{display:grid;gap:12px}
+
+  .rows{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  @media(max-width:760px){.rows{grid-template-columns:1fr}}
+  .row{padding:18px 0;border-top:1px solid var(--line)}
+  .row .rt{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .row .rt h4{font-size:16px;font-weight:700}
+  .row .rt .yr{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .row p{font-size:13.8px;color:var(--body);margin:5px 0 9px}
+  .row .st{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted)}
+  .row a.lnk{color:var(--accent);font-weight:600}
+  .otherline{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:14.5px;color:var(--body)}
+  .otherline b{color:var(--ink)}
+  .otherline a{color:var(--accent);font-weight:600}
+
+  .xp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:680px){.xp{grid-template-columns:1fr}}
+  .xp .item{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--bg)}
+  .xp .top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .xp h4{font-size:16px;font-weight:700}
+  .xp .co{color:var(--accent);font-weight:600;font-size:14.5px}
+  .xp .yr{font-size:12.5px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+  .xp .ds{font-size:14px;color:var(--muted);margin-top:6px}
+
+  .sk{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:680px){.sk{grid-template-columns:1fr}}
+  .skg{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--bg)}
+  .skg h4{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:600}
+  .skg .b{display:flex;flex-wrap:wrap;gap:8px}
+  .skg .b span{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:7px;background:var(--bg2);border:1px solid var(--line);color:var(--ink)}
+
+  .ct{text-align:center;padding:20px 0}
+  .ct .eyebrow{display:block;margin-bottom:12px}
+  .ct h2{font-size:clamp(24px,4vw,34px);font-weight:800;margin-bottom:14px}
+  .ct p{color:var(--body);max-width:52ch;margin:0 auto 28px;font-size:16px}
+  .ct .links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body id="top">
+
+<nav>
+  <div class="wrap">
+    <a class="nm" href="#top">Carlos&nbsp;Adrián&nbsp;López</a>
+    <div class="nl">
+      <a href="#work" data-en="Work" data-es="Trabajo">Work</a>
+      <a href="#experience" data-en="Experience" data-es="Experiencia">Experience</a>
+      <a href="#skills" data-en="Skills" data-es="Habilidades">Skills</a>
+      <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang">
+        <button class="langbtn" data-l="en">EN</button>
+        <button class="langbtn" data-l="es">ES</button>
+      </div>
+      <a class="nres" href="mailto:carlosadrian1103@gmail.com" data-en="Get in touch" data-es="Contáctame">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-left">
+    <div class="lab" data-en='<b>Carlos Adrián López</b> - Backend &amp; Full-Stack Engineer | Guadalajara, MX' data-es='<b>Carlos Adrián López</b> - Ingeniero Backend &amp; Full-Stack | Guadalajara, MX'><b>Carlos Adrián López</b> - Backend &amp; Full-Stack Engineer | Guadalajara, MX</div>
+    <h1 data-en='I build and maintain systems that <span class="g">run real businesses.</span>' data-es='Construyo y mantengo sistemas que <span class="g">operan negocios reales.</span>'>I build and maintain systems that <span class="g">run real businesses.</span></h1>
+    <p data-en="Computer engineer with 8+ years developing web platforms and internal systems - mostly with PHP, Node.js and Vue. I focus on maintainable code, clear APIs, and software that holds up in production. Comfortable across the stack, from the database to deployment."
+       data-es="Ingeniero en Computación con más de 8 años desarrollando plataformas web y sistemas internos, principalmente con PHP, Node.js y Vue. Me enfoco en código mantenible, APIs claras y software que aguanta en producción. Cómodo en todo el stack, de la base de datos al despliegue.">Computer engineer with 8+ years developing web platforms and internal systems - mostly with PHP, Node.js and Vue. I focus on maintainable code, clear APIs, and software that holds up in production. Comfortable across the stack, from the database to deployment.</p>
+    <div class="links">
+      <a class="lk solid" href="mailto:carlosadrian1103@gmail.com">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5z"/></svg>
+        carlosadrian1103@gmail.com
+      </a>
+      <a class="lk" href="https://www.linkedin.com/in/adrian-lópez-azpeitia" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.3 18H5.6V9.7h2.7V18zM7 8.5A1.5 1.5 0 1 1 7 5.5a1.5 1.5 0 0 1 0 3zM18.4 18h-2.7v-4.4c0-1.1-.4-1.8-1.3-1.8-.7 0-1.1.5-1.3 1v5.2H10.3V9.7H13v1.1c.4-.6 1-1.4 2.6-1.4 1.9 0 3.3 1.2 3.3 3.9V18z"/></svg>
+        LinkedIn
+      </a>
+      <a class="lk" href="CV-Adrian-Lopez-EN.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <span data-en="Résumé" data-es="CV">Résumé</span>
+      </a>
+    </div>
+    </div>
+    <aside class="glance">
+      <div class="g-row"><span class="k" data-en="Role" data-es="Rol">Role</span><span class="v">Backend &amp; Full-Stack</span></div>
+      <div class="g-row"><span class="k" data-en="Experience" data-es="Experiencia">Experience</span><span class="v" data-en="8+ years" data-es="8+ años">8+ years</span></div>
+      <div class="g-row"><span class="k" data-en="Location" data-es="Ubicación">Location</span><span class="v">Guadalajara, MX</span></div>
+      <div class="g-row"><span class="k" data-en="Focus" data-es="Enfoque">Focus</span><span class="v" data-en="Inventory &amp; operations" data-es="Inventario y operaciones">Inventory &amp; operations</span></div>
+      <div class="g-row"><span class="k" data-en="Core" data-es="Base">Core</span><span class="v">PHP | Node | Vue | AWS</span></div>
+      <div class="g-row"><span class="k" data-en="Status" data-es="Estado">Status</span><span class="v status"><span class="dot"></span><span data-en="Open to roles" data-es="Abierto a roles">Open to roles</span></span></div>
+    </aside>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow" data-en="Selected work" data-es="Trabajo seleccionado">Selected work</span></div>
+    <h2 class="sec-t" data-en="Projects with real users and real constraints" data-es="Proyectos con usuarios y restricciones reales">Projects with real users and real constraints</h2>
+    <p class="sec-sub" data-en="A few systems I designed and shipped - the kind of production software with data, scale and trade-offs behind it." data-es="Algunos sistemas que diseñé y entregué: software de producción con datos, escala y decisiones de diseño detrás.">A few systems I designed and shipped - the kind of production software with data, scale and trade-offs behind it.</p>
+
+    <div class="case">
+      <div class="txt">
+        <div class="kick" data-en="Operations system | Logistics" data-es="Sistema de operación | Logística">Operations system | Logistics</div>
+        <h3 data-en="LEO Logística - Trucking Operations System" data-es="LEO Logística - Sistema para Transportista">LEO Logística - Trucking Operations System</h3>
+        <p data-en="Operations system for a freight company in Guadalajara that ran on spreadsheets and a paper notebook: fleet and drivers, quotes by cost per km, trips with stops, driver settlements and profit per unit, plus a public site that captures quote requests." data-es="Sistema de operación para una empresa de transporte de carga en Guadalajara que trabajaba con Excel y cuaderno: flotilla y operadores, cotización por costo por km, viajes con paradas, liquidación de operadores y utilidad por unidad, más un sitio público que capta solicitudes de cotización.">Operations system for a freight company in Guadalajara that ran on spreadsheets and a paper notebook: fleet and drivers, quotes by cost per km, trips with stops, driver settlements and profit per unit, plus a public site that captures quote requests.</p>
+        <div class="role" data-en="<b>Role:</b> Sole developer: design, backend, frontend and deployment on a hardened Linux server." data-es="<b>Rol:</b> Único desarrollador: diseño, backend, frontend y despliegue en un servidor Linux asegurado."><b>Role:</b> Sole developer: design, backend, frontend and deployment on a hardened Linux server.</div>
+        <div class="stack"><span class="chip">Laravel 12</span><span class="chip">Vue 3</span><span class="chip">TypeScript</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">Docker</span><span class="chip">Nginx</span></div>
+      </div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i></div><a href="https://leologistica.mx/" target="_blank" rel="noopener"><img src="img/site-leo.png" alt="LEO Logística public site" loading="lazy"></a></div>
+    </div>
+
+    <div class="case rev">
+      <div class="txt">
+        <div class="kick" data-en="Inventory system" data-es="Sistema de inventario">Inventory system</div>
+        <h3 data-en="Sekega - Perfume Inventory" data-es="Sekega - Inventario de Perfumería">Sekega - Perfume Inventory</h3>
+        <p data-en="Inventory and sales system for a perfume retailer: product catalog with SKUs, stock valuation by warehouse, category and brand, and sales tracking." data-es="Sistema de inventario y ventas para una perfumería: catálogo con SKUs, valuación de existencias por almacén, categoría y marca, y seguimiento de ventas.">Inventory and sales system for a perfume retailer: product catalog with SKUs, stock valuation by warehouse, category and brand, and sales tracking.</p>
+        <div class="role" data-en="<b>Role:</b> Backend &amp; full-stack development." data-es="<b>Rol:</b> Desarrollo backend y full-stack."><b>Role:</b> Backend &amp; full-stack development.</div>
+        <div class="stack"><span class="chip">Laravel</span><span class="chip">Vue 3</span><span class="chip">MySQL</span><span class="chip">Docker</span></div>
+      </div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/sekega-03-stocks.png" alt="Sekega stock valuation" loading="lazy"></div>
+    </div>
+
+    <div class="case">
+      <div class="txt">
+        <div class="kick" data-en="E-commerce | Custom CMS" data-es="E-commerce | CMS a la medida">E-commerce | Custom CMS</div>
+        <h3 data-en="Chimali - Wholesale Store &amp; CMS" data-es="Chimali - Tienda Mayorista &amp; CMS">Chimali - Wholesale Store &amp; CMS</h3>
+        <p data-en="A wholesale storefront for cleaning products, backed by a custom-built CMS that lets the business manage its own catalog, pricing and content. Public site plus admin panel, end to end." data-es="Tienda mayorista de productos de limpieza, respaldada por un CMS a la medida que permite al negocio administrar su catálogo, precios y contenido. Sitio público más panel administrativo, de punta a punta.">A wholesale storefront for cleaning products, backed by a custom-built CMS that lets the business manage its own catalog, pricing and content. Public site plus admin panel, end to end.</p>
+        <div class="role" data-en="<b>Role:</b> Full-stack development - public site and admin CMS." data-es="<b>Rol:</b> Desarrollo full-stack - sitio público y CMS administrativo."><b>Role:</b> Full-stack development - public site and admin CMS.</div>
+        <div class="stack"><span class="chip">PHP</span><span class="chip">Vue</span><span class="chip">MySQL</span><span class="chip">Custom CMS</span></div>
+      </div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i></div><a href="https://chimali.com.mx/" target="_blank" rel="noopener"><img src="img/site-chimali.png" alt="Chimali storefront" loading="lazy"></a></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow" data-en="Also built" data-es="También construí">Also built</span></div>
+    <h2 class="sec-t" data-en="Other systems &amp; platforms" data-es="Otros sistemas y plataformas">Other systems &amp; platforms</h2>
+    <p class="sec-sub" data-en="More production work across SaaS, mobile and e-commerce." data-es="Más trabajo en producción: SaaS, móvil y e-commerce.">More production work across SaaS, mobile and e-commerce.</p>
+
+    <div class="rows">
+      <div class="row">
+        <div class="rt"><h4>Platika</h4><span class="yr">SaaS</span></div>
+        <p data-en="B2B corporate chat platform with real-time messaging and multi-tenant administration." data-es="Plataforma SaaS de chat corporativo B2B con mensajería en tiempo real y administración multi-empresa.">B2B corporate chat platform with real-time messaging and multi-tenant administration.</p>
+        <div class="st">Laravel | PostgreSQL | WebSockets (Reverb)</div>
+      </div>
+      <div class="row">
+        <div class="rt"><h4>Integral Soul</h4><span class="yr" data-en="Full-stack + mobile" data-es="Full-stack + móvil">Full-stack + mobile</span></div>
+        <p data-en="Gym platform: workout plans, progress tracking and a coach channel, with a mobile app, admin panel and public site." data-es="Plataforma de gimnasio: rutinas, seguimiento de progreso y canal de coach, con app móvil, panel administrativo y sitio público.">Gym platform: workout plans, progress tracking and a coach channel, with a mobile app, admin panel and public site.</p>
+        <div class="st">Laravel | Nuxt | React Native</div>
+      </div>
+      <div class="row">
+        <div class="rt"><h4>Frequent Flyer</h4><span class="yr">E-commerce</span></div>
+        <p data-en="Online store for luggage and travel accessories." data-es="Tienda en línea de equipaje y accesorios de viaje.">Online store for luggage and travel accessories.</p>
+        <div class="st">E-commerce | Shopify | <a class="lnk" href="https://frequentflyer.com.mx/" target="_blank" rel="noopener" data-en="visit" data-es="ver">visit</a></div>
+      </div>
+      <div class="row">
+        <div class="rt"><h4>Universidad UNE</h4><span class="yr" data-en="Institutional + ERP" data-es="Institucional + ERP">Institutional + ERP</span></div>
+        <p data-en="University website plus an Odoo implementation for internal management." data-es="Sitio institucional universitario más una implementación de Odoo para la gestión interna.">University website plus an Odoo implementation for internal management.</p>
+        <div class="st">CMS | Odoo | <a class="lnk" href="https://www.universidad-une.com/" target="_blank" rel="noopener" data-en="visit" data-es="ver">visit</a></div>
+      </div>
+    </div>
+
+    <div class="otherline" data-en='<b>More e-commerce &amp; sites:</b> <a href="https://triaessence.mx/" target="_blank" rel="noopener">Tria Essence</a>, <a href="https://carnesroel.com/" target="_blank" rel="noopener">Carnes Roel</a>, <a href="https://shift3d.com.mx/" target="_blank" rel="noopener">Shift 3D</a>, <a href="https://mexaroma.com/" target="_blank" rel="noopener">Mexaroma</a>.' data-es='<b>Más e-commerce y sitios:</b> <a href="https://triaessence.mx/" target="_blank" rel="noopener">Tria Essence</a>, <a href="https://carnesroel.com/" target="_blank" rel="noopener">Carnes Roel</a>, <a href="https://shift3d.com.mx/" target="_blank" rel="noopener">Shift 3D</a>, <a href="https://mexaroma.com/" target="_blank" rel="noopener">Mexaroma</a>.'><b>More e-commerce &amp; sites:</b> <a href="https://triaessence.mx/" target="_blank" rel="noopener">Tria Essence</a>, <a href="https://carnesroel.com/" target="_blank" rel="noopener">Carnes Roel</a>, <a href="https://shift3d.com.mx/" target="_blank" rel="noopener">Shift 3D</a>, <a href="https://mexaroma.com/" target="_blank" rel="noopener">Mexaroma</a>.</div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow" data-en="Experience" data-es="Experiencia">Experience</span></div>
+    <h2 class="sec-t" style="margin-bottom:44px" data-en="Where I have worked" data-es="Experiencia laboral">Where I have worked</h2>
+    <div class="xp">
+      <div class="item">
+        <div class="top"><h4><span data-en="Back-End Developer" data-es="Desarrollador Backend">Back-End Developer</span> <span class="co">| Digitum Technologies</span></h4><span class="yr">Aug 2021 - Present</span></div>
+        <div class="ds" data-en="Internal platforms and commercial systems (CakePHP, Node.js, Vue), REST APIs, real-time features, AWS + Docker. Mentored junior developers." data-es="Plataformas internas y sistemas comerciales (CakePHP, Node.js, Vue), REST APIs, funciones en tiempo real, AWS + Docker. Mentoría a desarrolladores junior.">Internal platforms and commercial systems (CakePHP, Node.js, Vue), REST APIs, real-time features, AWS + Docker. Mentored junior developers.</div>
+      </div>
+      <div class="item">
+        <div class="top"><h4><span data-en="Back-End Developer" data-es="Desarrollador Backend">Back-End Developer</span> <span class="co">| Turnapp</span></h4><span class="yr">Nov 2020 - Jul 2021</span></div>
+        <div class="ds" data-en="Web and mobile apps (Laravel, Vue, React Native); a multitenant platform for automotive agencies and a fitness app." data-es="Apps web y móvil (Laravel, Vue, React Native); una plataforma multi-empresa para agencias automotrices y una app de fitness.">Web and mobile apps (Laravel, Vue, React Native); a multitenant platform for automotive agencies and a fitness app.</div>
+      </div>
+      <div class="item">
+        <div class="top"><h4><span data-en="Full-Stack Developer" data-es="Desarrollador Full-Stack">Full-Stack Developer</span> <span class="co">| Dropstudio</span></h4><span class="yr">Jan 2020 - Nov 2020</span></div>
+        <div class="ds" data-en="CMS platforms and a React Native app." data-es="Plataformas CMS y una app React Native.">CMS platforms and a React Native app.</div>
+      </div>
+      <div class="item">
+        <div class="top"><h4><span data-en="Software Developer" data-es="Desarrollador de Software">Software Developer</span> <span class="co">| GDLVAN | Cherry Retail</span></h4><span class="yr">2018 - 2020</span></div>
+        <div class="ds" data-en="Web apps (Angular, Slim PHP), MySQL, and point-of-sale system modernization." data-es="Apps web (Angular, Slim PHP), MySQL y modernización de sistemas de punto de venta.">Web apps (Angular, Slim PHP), MySQL, and point-of-sale system modernization.</div>
+      </div>
+      <div class="item">
+        <div class="top"><h4><span>SysAdmin</span> <span class="co">| C.M.E.</span></h4><span class="yr">2015 - 2017</span></div>
+        <div class="ds" data-en="Internal systems and access control (C#, Delphi)." data-es="Sistemas internos y control de acceso (C#, Delphi).">Internal systems and access control (C#, Delphi).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="skills">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow" data-en="Skills" data-es="Habilidades">Skills</span></div>
+    <h2 class="sec-t" style="margin-bottom:44px" data-en="Tech I work with" data-es="Tecnologías que manejo">Tech I work with</h2>
+    <div class="sk">
+      <div class="skg"><h4>Backend &amp; APIs</h4><div class="b"><span>PHP</span><span>Laravel</span><span>CakePHP</span><span>Slim</span><span>Node.js</span><span>REST APIs</span><span>OpenAPI</span><span>WebSockets</span><span>RabbitMQ</span></div></div>
+      <div class="skg"><h4 data-en="Frontend &amp; Mobile" data-es="Frontend &amp; Móvil">Frontend &amp; Mobile</h4><div class="b"><span>Vue.js</span><span>Nuxt</span><span>Angular</span><span>React Native</span><span>Electron</span><span>HTML5</span><span>CSS3</span><span>Tailwind</span><span>TypeScript</span></div></div>
+      <div class="skg"><h4 data-en="Databases" data-es="Bases de datos">Databases</h4><div class="b"><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span></div></div>
+      <div class="skg"><h4>Cloud &amp; DevOps</h4><div class="b"><span>AWS (EC2, S3, RDS, Lightsail)</span><span>Docker</span><span>Nginx</span><span>Git</span><span>Subversion</span><span>Bitbucket</span></div></div>
+      <div class="skg"><h4 data-en="Tools &amp; Platforms" data-es="Herramientas y plataformas">Tools &amp; Platforms</h4><div class="b"><span>Odoo</span><span>Shopify</span><span>Redmine</span><span>Scrum / Kanban</span><span>Jira</span></div></div>
+      <div class="skg"><h4 data-en="Languages" data-es="Idiomas">Languages</h4><div class="b"><span data-en="Spanish (native)" data-es="Español (nativo)">Spanish (native)</span><span data-en="English (basic)" data-es="Inglés (básico)">English (basic)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="ct">
+      <span class="eyebrow" data-en="Contact" data-es="Contacto">Contact</span>
+      <h2 data-en="Open to backend &amp; full-stack roles" data-es="Abierto a roles backend y full-stack">Open to backend &amp; full-stack roles</h2>
+      <p data-en="If my experience fits what your team is building, I would be glad to talk." data-es="Si mi experiencia encaja con lo que tu equipo está construyendo, con gusto platicamos.">If my experience fits what your team is building, I would be glad to talk.</p>
+      <div class="links">
+        <a class="lk solid" href="mailto:carlosadrian1103@gmail.com">carlosadrian1103@gmail.com</a>
+        <a class="lk" href="https://www.linkedin.com/in/adrian-lópez-azpeitia" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="lk" href="CV-Adrian-Lopez-EN.pdf" target="_blank" rel="noopener"><span data-en="Résumé (PDF)" data-es="CV (PDF)">Résumé (PDF)</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Carlos Adrián López Azpeitia</footer>
+
+<script>
+  (function(){
+    var nodes = document.querySelectorAll('[data-es]');
+    var btns = document.querySelectorAll('.langbtn');
+    function apply(l){
+      document.documentElement.lang = l;
+      nodes.forEach(function(el){
+        var v = el.getAttribute(l === 'es' ? 'data-es' : 'data-en');
+        if (v !== null) el.innerHTML = v;
+      });
+      btns.forEach(function(b){ b.classList.toggle('on', b.dataset.l === l); });
+      try { localStorage.setItem('lang', l); } catch(e){}
+    }
+    var saved = 'en';
+    try { saved = localStorage.getItem('lang') || 'en'; } catch(e){}
+    apply(saved === 'es' ? 'es' : 'en');
+    btns.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.l); }); });
+  })();
+</script>
+
+</body>
+</html>
